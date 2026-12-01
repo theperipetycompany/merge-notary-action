@@ -259,6 +259,17 @@ export async function verifyNotaryReceipt(
     let rfc3161Valid                 = null;
     let rfc3161GenTime                    ;
 
+    if (receipt.rfc3161Timestamped && !receipt.rfc3161TokenBase64) {
+      return {
+        valid: false,
+        reason: 'Receipt claims rfc3161Timestamped=true but omits rfc3161TokenBase64',
+        signatureValid: true,
+        chainHashValid: true,
+        rfc3161Checked: true,
+        rfc3161Valid: false,
+      };
+    }
+
     if (receipt.rfc3161TokenBase64) {
       rfc3161Checked = true;
       const tsaCheck = verifyRfc3161ResponseAgainstDigest(receipt.rfc3161TokenBase64, receipt.chainHash);
@@ -301,8 +312,10 @@ export function selectKeyFromJwks(jwks         , keyId        )                 
     return null;
   }
   const keys = (jwks                          ).keys;
-  const exact = keys.find((k) => k && k.kid === keyId && k.kty === 'OKP' && k.crv === 'Ed25519');
-  if (exact) return exact;
+  if (keyId && keyId.trim().length > 0) {
+    const exact = keys.find((k) => k && k.kid === keyId && k.kty === 'OKP' && k.crv === 'Ed25519');
+    return exact ?? null;
+  }
   const fallback = keys.find((k) => k && k.kty === 'OKP' && k.crv === 'Ed25519');
   return fallback ?? null;
 }
