@@ -1,0 +1,15 @@
+{
+  "name": "merge-notary-action",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-dependency Node 24 GitHub Action for AI-PR Segregation-of-Duties (SoD) enforcement and external Ed25519 + RFC-3161 notarization.",
+  "homepage": "https://mergenotary.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theperipetycompany/merge-notary-action.git"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
